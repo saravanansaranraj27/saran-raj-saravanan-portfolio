@@ -7,6 +7,25 @@
   padding: 0;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+li {
+  overflow-wrap: break-word;
+}
+
 body {
   background-color: var(--bg);
   color: var(--text);
@@ -231,7 +250,7 @@ a {
 
 .skeleton-skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 16px;
 }
 
@@ -294,7 +313,7 @@ a {
 
 .skeleton-projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 20px;
 }
 
@@ -368,6 +387,7 @@ a {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
 }
 
 .brand {
@@ -393,6 +413,7 @@ a {
 .topbar-actions {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 12px;
 }
 
@@ -402,13 +423,14 @@ a {
   align-items: center;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .desktop-nav {
     display: flex;
   }
 }
 
 .nav-link {
+  white-space: nowrap;
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--name-color);
@@ -476,7 +498,7 @@ a {
   display: inline-flex;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .mobile-menu-toggle {
     display: none;
   }
@@ -498,6 +520,19 @@ a {
   visibility: hidden;
   transition: all 0.3s ease;
   z-index: 99;
+  max-height: calc(100vh - var(--nav-height));
+  max-height: calc(100dvh - var(--nav-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.mobile-nav nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
 }
 
 .mobile-nav.open {
@@ -523,7 +558,7 @@ a {
 }
 
 .hero {
-  padding: 80px 0 56px;
+  padding: var(--nav-height) 0 56px;
 }
 
 .hero-header-group {
@@ -804,7 +839,7 @@ a {
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 16px;
 }
 
@@ -1090,6 +1125,9 @@ a {
 }
 
 .achievement-text {
+  min-width: 0;
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
   color: var(--text-muted);
   font-size: 0.95rem;
   line-height: 1.5;
@@ -1097,7 +1135,7 @@ a {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 20px;
 }
 
@@ -1275,8 +1313,8 @@ footer {
 
 .back-to-top {
   position: fixed;
-  bottom: 32px;
-  right: 32px;
+  bottom: max(32px, env(safe-area-inset-bottom, 0px));
+  right: max(32px, env(safe-area-inset-right, 0px));
   width: 48px;
   height: 48px;
   border-radius: 50%;

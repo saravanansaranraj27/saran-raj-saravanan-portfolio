@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from "../../Icons.jsx";
 import { navLinks } from "../../data/portfolio.js";
 
@@ -10,6 +10,18 @@ const Header = ({
   onToggleTheme,
 }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = (e) => e.matches && setIsMobileMenuOpen(false);
+    const onKey = (e) => e.key === "Escape" && setIsMobileMenuOpen(false);
+    mq.addEventListener("change", onChange);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      mq.removeEventListener("change", onChange);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, []);
 
   return (
     <div className="topbar">
