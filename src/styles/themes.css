@@ -29,7 +29,7 @@ html[data-theme="dark"] {
   --capgemini-color: #17abda;
   --opensource-color: #3ddc84;
   --accent-heading: #2dd4bf;
-  --shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  --shadow: 0 0.5rem 1.5rem -0.5rem rgba(0, 0, 0, 0.45);
   --hero-glow-1: #f5a62312;
   --hero-glow-2: #2dd4bf14;
   --skeleton-base: #1a2236;
@@ -68,7 +68,7 @@ html[data-theme="light"] {
   --capgemini-color: #005585;
   --opensource-color: #1a7f4b;
   --accent-heading: #0e8a7d;
-  --shadow: 0 8px 24px -10px rgba(20, 24, 40, 0.12);
+  --shadow: 0 0.5rem 1.5rem -0.625rem rgba(20, 24, 40, 0.12);
   --hero-glow-1: #b5760f0d;
   --hero-glow-2: #0f9e8e0d;
   --skeleton-base: #eef1f6;
